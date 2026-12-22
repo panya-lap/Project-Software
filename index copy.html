@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Purrsonality — Discover Your Cat Personality &amp; Knowledge Level</title>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;family=Capriola&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="welcome">
+  <div class="page-shell">
+    <header class="site-header">
+      <a href="index.html" class="brand-link">
+        <span class="brand-icon" aria-hidden="true">
+          <svg class="icon icon-lg" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="7" cy="8" r="2.2"></circle>
+            <circle cx="12" cy="6" r="2.2"></circle>
+            <circle cx="17" cy="8" r="2.2"></circle>
+            <path d="M12 11c-3.2 0-6 2.3-6 5 0 1.8 1.5 3 3.2 3 1.1 0 1.9-.5 2.8-.5s1.7.5 2.8.5c1.7 0 3.2-1.2 3.2-3 0-2.7-2.8-5-6-5z"></path>
+          </svg>
+        </span>
+        <span class="brand-name">Purrsonality</span>
+      </a>
+
+      <a href="teacher.html" class="btn btn-secondary btn-sm">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="6" y1="20" x2="6" y2="12"></line>
+          <line x1="12" y1="20" x2="12" y2="6"></line>
+          <line x1="18" y1="20" x2="18" y2="14"></line>
+        </svg>
+        <span>Teacher Dashboard</span>
+      </a>
+    </header>
+
+    <main class="main-content main-welcome">
+      <article class="card animate-enter">
+        <div class="hero-image-wrap">
+          <img
+            src="assets/hero-cats.png"
+            alt="Three friendly illustrated cat mascots: an orange tabby cat, a black cat with round glasses, and a calico cat"
+            class="hero-image"
+          >
+        </div>
+
+        <header class="welcome-header">
+          <h1 class="display-title">Discover Your Cat Personality &amp; Knowledge Level</h1>
+          <p class="body-lead">
+            Answer 15 playful questions to meet your inner cat mascot and see how you learn best. No grades or pressure—just fun clues for you and your teacher!
+          </p>
+        </header>
+
+        <form id="start-quiz-form" class="start-form">
+          <div class="form-grid">
+            <label class="field">
+              <span class="label-md">Student Name <span class="text-subtle">(Optional)</span></span>
+              <input id="student-name" type="text" maxlength="60" placeholder="e.g. Maya Lin" class="text-input">
+            </label>
+
+            <label class="field">
+              <span class="label-md">Class <span class="text-subtle">(Optional)</span></span>
+              <input id="student-class" type="text" maxlength="40" placeholder="e.g. Grade 5A" class="text-input">
+            </label>
+          </div>
+
+          <footer class="form-footer">
+            <button type="submit" class="btn btn-primary btn-wide">
+              <span>Start Quiz</span>
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="13 6 19 12 13 18"></polyline>
+              </svg>
+            </button>
+            <p class="label-sm text-subtle" style="margin: 0;">
+              Takes about 3 minutes · 8 personality + 7 quick brain warmups
+            </p>
+          </footer>
+        </form>
+      </article>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

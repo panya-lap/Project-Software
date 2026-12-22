@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Question — Purrsonality</title>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;family=Capriola&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="quiz">
+  <div class="page-shell">
+    <header class="quiz-header">
+      <div class="quiz-header-top">
+        <a href="index.html" class="exit-link" aria-label="Back to welcome screen">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="19" y1="12" x2="5" y2="12"></line>
+            <polyline points="11 6 5 12 11 18"></polyline>
+          </svg>
+          <span>Exit</span>
+        </a>
+
+        <span id="question-counter" class="mono-text tabular-nums">Question 1 / 15</span>
+      </div>
+
+      <div id="progress-bar" role="progressbar" aria-valuenow="1" aria-valuemin="1" aria-valuemax="15" aria-label="Quiz progress" class="progress-track">
+        <div id="progress-fill" class="progress-fill" style="width: 6.67%;"></div>
+      </div>
+    </header>
+
+    <main class="main-content main-quiz">
+      <article id="question-card" class="card animate-enter">
+        <header class="question-header">
+          <span id="question-type-badge" class="pill pill-orange">Personality Clue</span>
+          <h1 id="question-text" class="headline-lg"></h1>
+        </header>
+
+        <div id="options-list" role="radiogroup" aria-labelledby="question-text" class="options-list"></div>
+
+        <p id="validation-msg" role="alert" hidden class="validation-msg">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <line x1="12" y1="8" x2="12" y2="12"></line>
+            <circle cx="12" cy="16" r="0.5" fill="currentColor"></circle>
+          </svg>
+          <span>Pick an answer to keep going!</span>
+        </p>
+
+        <footer class="quiz-footer">
+          <button id="prev-btn" type="button" class="btn btn-secondary">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12"></line>
+              <polyline points="11 6 5 12 11 18"></polyline>
+            </svg>
+            <span>Back</span>
+          </button>
+
+          <button id="next-btn" type="button" class="btn btn-primary btn-next">
+            <span id="next-label">Next</span>
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="13 6 19 12 13 18"></polyline>
+            </svg>
+          </button>
+        </footer>
+      </article>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cat Result — Purrsonality</title>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;family=Capriola&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="result">
+  <div class="page-shell">
+    <header class="site-header no-print">
+      <a href="index.html" class="brand-link">
+        <span class="brand-icon" aria-hidden="true">
+          <svg class="icon icon-lg" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="7" cy="8" r="2.2"></circle>
+            <circle cx="12" cy="6" r="2.2"></circle>
+            <circle cx="17" cy="8" r="2.2"></circle>
+            <path d="M12 11c-3.2 0-6 2.3-6 5 0 1.8 1.5 3 3.2 3 1.1 0 1.9-.5 2.8-.5s1.7.5 2.8.5c1.7 0 3.2-1.2 3.2-3 0-2.7-2.8-5-6-5z"></path>
+          </svg>
+        </span>
+        <span class="brand-name">Purrsonality</span>
+      </a>
+
+      <a href="teacher.html" class="btn btn-secondary btn-sm">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="6" y1="20" x2="6" y2="12"></line>
+          <line x1="12" y1="20" x2="12" y2="6"></line>
+          <line x1="18" y1="20" x2="18" y2="14"></line>
+        </svg>
+        <span>Teacher Dashboard</span>
+      </a>
+    </header>
+
+    <main class="main-content main-result">
+      <article class="card animate-enter result-hero">
+        <div class="mascot-col">
+          <div id="mascot-frame" class="mascot-frame theme-orange">
+            <img id="mascot-img" src="assets/orange-cat.png" alt="Cat mascot illustration" class="mascot-img">
+          </div>
+        </div>
+
+        <div class="result-copy">
+          <div class="result-meta-row">
+            <span id="personality-badge" class="pill pill-md pill-orange">
+              <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z"></path>
+              </svg>
+              <span>Your Cat Personality</span>
+            </span>
+            <span id="student-meta" class="label-sm text-subtle"></span>
+          </div>
+
+          <h1 id="result-headline" class="headline-lg"></h1>
+          <p id="result-description" class="body-lead"></p>
+        </div>
+      </article>
+
+      <article class="card animate-enter">
+        <div class="score-header">
+          <div class="score-title-group">
+            <span class="icon-circle icon-circle-primary" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 18h6"></path>
+                <path d="M10 22h4"></path>
+                <path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.2 1 2V17h6v-.3c0-.8.4-1.5 1-2A7 7 0 0 0 12 2z"></path>
+              </svg>
+            </span>
+            <h2 class="title-lg">
+              Basic Knowledge Level: <span id="score-percent" class="mono-text text-primary tabular-nums" style="font-size: 20px;">0%</span>
+            </h2>
+          </div>
+
+          <span id="tier-badge" class="pill pill-md pill-primary"></span>
+        </div>
+
+        <div id="score-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Basic Knowledge Level" class="progress-track progress-track-lg">
+          <div id="score-fill" class="progress-fill" style="width: 0%;"></div>
+        </div>
+
+        <p id="score-detail" class="mono-text text-subtle tabular-nums" style="margin: 0;"></p>
+        <p id="score-tip" class="body-text"></p>
+
+        <div class="approach-row">
+          <span class="label-sm text-subtle">Suggested Teaching Approach:</span>
+          <span id="approach-tag" class="pill pill-primary"></span>
+        </div>
+      </article>
+
+      <div class="result-actions no-print">
+        <a href="index.html" class="btn btn-secondary">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="23 4 23 10 17 10"></polyline>
+            <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+          </svg>
+          <span>Take Quiz Again</span>
+        </a>
+
+        <button id="share-btn" type="button" class="btn btn-primary">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"></circle>
+            <circle cx="6" cy="12" r="3"></circle>
+            <circle cx="18" cy="19" r="3"></circle>
+            <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+            <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+          </svg>
+          <span id="share-label">Copy / Share Result</span>
+        </button>
+
+        <button id="print-btn" type="button" class="btn btn-secondary">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 6 2 18 2 18 9"></polyline>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Print</span>
+        </button>
+      </div>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

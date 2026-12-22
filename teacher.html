@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teacher Insights Dashboard — Purrsonality</title>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;family=Capriola&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-page="teacher">
+  <div class="page-shell">
+    <header class="site-header">
+      <a href="index.html" class="brand-link">
+        <span class="brand-icon" aria-hidden="true">
+          <svg class="icon icon-lg" viewBox="0 0 24 24" fill="currentColor">
+            <circle cx="7" cy="8" r="2.2"></circle>
+            <circle cx="12" cy="6" r="2.2"></circle>
+            <circle cx="17" cy="8" r="2.2"></circle>
+            <path d="M12 11c-3.2 0-6 2.3-6 5 0 1.8 1.5 3 3.2 3 1.1 0 1.9-.5 2.8-.5s1.7.5 2.8.5c1.7 0 3.2-1.2 3.2-3 0-2.7-2.8-5-6-5z"></path>
+          </svg>
+        </span>
+        <span class="brand-name">Purrsonality</span>
+      </a>
+
+      <div class="header-actions">
+        <a href="index.html" class="btn btn-secondary btn-sm">
+          <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <polygon points="6 4 20 12 6 20 6 4"></polygon>
+          </svg>
+          <span>Take Quiz</span>
+        </a>
+        <button id="export-csv-btn" type="button" class="btn btn-primary btn-sm">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+            <polyline points="7 10 12 15 17 10"></polyline>
+            <line x1="12" y1="15" x2="12" y2="3"></line>
+          </svg>
+          <span>Export CSV</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-content main-dashboard">
+      <section class="dashboard-title-row">
+        <div class="dashboard-title-copy">
+          <h1 class="headline-lg">Teacher Insights Dashboard</h1>
+          <p class="body-text">
+            Live overview of student cat personalities and knowledge readiness saved in this browser.
+          </p>
+        </div>
+
+        <div class="dashboard-util-actions">
+          <button id="reset-demo-btn" type="button" class="btn btn-secondary btn-xs">Reset Sample Data</button>
+          <button id="clear-data-btn" type="button" class="btn btn-danger btn-xs">Clear All</button>
+        </div>
+      </section>
+
+      <section aria-label="Class summary metrics" class="stats-grid">
+        <article class="card stat-card">
+          <div class="stat-card-top">
+            <span class="label-md text-muted">Total Students Assessed</span>
+            <span class="icon-circle icon-circle-primary" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                <circle cx="9" cy="7" r="4"></circle>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+              </svg>
+            </span>
+          </div>
+          <p id="stat-total" class="stat-value tabular-nums">0</p>
+          <span id="stat-classes" class="label-sm text-subtle">No classes yet</span>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-card-top">
+            <span class="label-md text-muted">Average Knowledge %</span>
+            <span class="icon-circle icon-circle-primary" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
+                <polyline points="17 6 23 6 23 12"></polyline>
+              </svg>
+            </span>
+          </div>
+          <p id="stat-avg" class="stat-value text-primary tabular-nums">0%</p>
+          <div class="progress-track progress-track-sm">
+            <div id="stat-avg-bar" class="progress-fill" style="width: 0%;"></div>
+          </div>
+        </article>
+
+        <article class="card stat-card">
+          <div class="stat-card-top">
+            <span class="label-md text-muted">Cat Personality Breakdown</span>
+            <span class="icon-circle icon-circle-sm icon-circle-orange" aria-hidden="true">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="6" y1="20" x2="6" y2="12"></line>
+                <line x1="12" y1="20" x2="12" y2="6"></line>
+                <line x1="18" y1="20" x2="18" y2="14"></line>
+              </svg>
+            </span>
+          </div>
+
+          <div id="chart-container" class="chart-wrap" role="img" aria-label="Cat Personality Breakdown">
+            <div class="chart-plot">
+              <div class="chart-gridlines" aria-hidden="true">
+                <div class="chart-gridline"></div>
+                <div class="chart-gridline"></div>
+                <div class="chart-gridline"></div>
+                <div></div>
+              </div>
+
+              <div id="bar-wrap-orange" class="chart-bar-col">
+                <img src="assets/orange-cat.png" alt="" class="chart-avatar chart-avatar-orange">
+                <div id="bar-orange" class="chart-bar chart-bar-orange"></div>
+              </div>
+
+              <div id="bar-wrap-black" class="chart-bar-col">
+                <img src="assets/black-cat.png" alt="" class="chart-avatar chart-avatar-black">
+                <div id="bar-black" class="chart-bar chart-bar-black"></div>
+              </div>
+
+              <div id="bar-wrap-calico" class="chart-bar-col">
+                <img src="assets/calico-cat.png" alt="" class="chart-avatar chart-avatar-calico">
+                <div id="bar-calico" class="chart-bar chart-bar-calico"></div>
+              </div>
+            </div>
+
+            <div class="chart-legend">
+              <div class="chart-legend-item">
+                <span class="dot dot-orange" aria-hidden="true"></span>
+                <span id="pct-orange" class="tabular-nums">0%</span>
+              </div>
+              <div class="chart-legend-item">
+                <span class="dot dot-black" aria-hidden="true"></span>
+                <span id="pct-black" class="tabular-nums">0%</span>
+              </div>
+              <div class="chart-legend-item">
+                <span class="dot dot-calico" aria-hidden="true"></span>
+                <span id="pct-calico" class="tabular-nums">0%</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <section aria-label="Student results" class="table-section">
+        <div class="table-toolbar">
+          <h2 class="title-lg">Student Results</h2>
+
+          <label class="search-wrap">
+            <span class="sr-only">Search students by name, class, or cat personality</span>
+            <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
+            <input id="student-search" type="search" placeholder="Search student, class, or cat..." class="text-input search-input">
+          </label>
+        </div>
+
+        <div class="table-card">
+          <table class="results-table">
+            <thead>
+              <tr>
+                <th scope="col">Student Name</th>
+                <th scope="col">Class</th>
+                <th scope="col">Cat Personality</th>
+                <th scope="col">Knowledge Score</th>
+                <th scope="col">Suggested Teaching Approach</th>
+              </tr>
+            </thead>
+            <tbody id="student-rows"></tbody>
+          </table>
+
+          <p id="empty-state" hidden class="empty-state">
+            No matching student results yet. Have a student complete the quiz or reset sample data.
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

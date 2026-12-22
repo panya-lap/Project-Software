@@ -36,9 +36,9 @@
   --error-container: #fee2e2;
 
   /* Typography */
-  --font-display: "Boogaloo", "Trebuchet MS", system-ui, sans-serif;
-  --font-body: "Capriola", system-ui, -apple-system, sans-serif;
-  --font-mono: "Spline Sans Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-display: "Mali", "Boogaloo", "Noto Sans Thai", system-ui, sans-serif;
+  --font-body: "Noto Sans Thai", "Capriola", system-ui, -apple-system, sans-serif;
+  --font-mono: "Spline Sans Mono", "Noto Sans Thai", ui-monospace, SFMono-Regular, monospace;
 
   /* Spacing & Radii */
   --space-xs: 4px;
@@ -253,20 +253,20 @@ input {
 .display-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 32px;
-  line-height: 38px;
-  letter-spacing: 0.2px;
-  font-weight: 400;
+  font-size: 30px;
+  line-height: 44px;
+  letter-spacing: 0.1px;
+  font-weight: 700;
   text-wrap: balance;
 }
 
 .headline-lg {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 28px;
-  line-height: 34px;
-  letter-spacing: 0.15px;
-  font-weight: 400;
+  font-size: 24px;
+  line-height: 36px;
+  letter-spacing: 0.1px;
+  font-weight: 700;
   text-wrap: balance;
 }
 
@@ -1055,15 +1055,15 @@ input {
   }
 
   .display-title {
-    font-size: 44px;
-    line-height: 50px;
-    letter-spacing: 0.25px;
+    font-size: 38px;
+    line-height: 52px;
+    letter-spacing: 0.1px;
   }
 
   .headline-lg {
-    font-size: 34px;
-    line-height: 40px;
-    letter-spacing: 0.2px;
+    font-size: 28px;
+    line-height: 42px;
+    letter-spacing: 0.1px;
   }
 
   .body-lead {

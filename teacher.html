@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Teacher Insights Dashboard — Purrsonality</title>
-  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;family=Capriola&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <title>แดชบอร์ดสรุปผลสำหรับครู — Purrsonality</title>
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&amp;family=Noto+Sans+Thai:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body data-page="teacher">
@@ -27,7 +27,7 @@
           <svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <polygon points="6 4 20 12 6 20 6 4"></polygon>
           </svg>
-          <span>Take Quiz</span>
+          <span>ทำแบบทดสอบ</span>
         </a>
         <button id="export-csv-btn" type="button" class="btn btn-primary btn-sm">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -35,7 +35,7 @@
             <polyline points="7 10 12 15 17 10"></polyline>
             <line x1="12" y1="15" x2="12" y2="3"></line>
           </svg>
-          <span>Export CSV</span>
+          <span>ส่งออก CSV</span>
         </button>
       </div>
     </header>
@@ -43,22 +43,22 @@
     <main class="main-content main-dashboard">
       <section class="dashboard-title-row">
         <div class="dashboard-title-copy">
-          <h1 class="headline-lg">Teacher Insights Dashboard</h1>
+          <h1 class="headline-lg">แดชบอร์ดสรุปผลสำหรับครู</h1>
           <p class="body-text">
-            Live overview of student cat personalities and knowledge readiness saved in this browser.
+            ภาพรวมบุคลิกน้องแมวและความพร้อมด้านความรู้ของนักเรียนที่บันทึกไว้ในเบราว์เซอร์นี้
           </p>
         </div>
 
         <div class="dashboard-util-actions">
-          <button id="reset-demo-btn" type="button" class="btn btn-secondary btn-xs">Reset Sample Data</button>
-          <button id="clear-data-btn" type="button" class="btn btn-danger btn-xs">Clear All</button>
+          <button id="reset-demo-btn" type="button" class="btn btn-secondary btn-xs">รีเซ็ตข้อมูลตัวอย่าง</button>
+          <button id="clear-data-btn" type="button" class="btn btn-danger btn-xs">ล้างข้อมูลทั้งหมด</button>
         </div>
       </section>
 
-      <section aria-label="Class summary metrics" class="stats-grid">
+      <section aria-label="สรุปตัวเลขห้องเรียน" class="stats-grid">
         <article class="card stat-card">
           <div class="stat-card-top">
-            <span class="label-md text-muted">Total Students Assessed</span>
+            <span class="label-md text-muted">จำนวนนักเรียนที่ทำแบบทดสอบ</span>
             <span class="icon-circle icon-circle-primary" aria-hidden="true">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
@@ -69,12 +69,12 @@
             </span>
           </div>
           <p id="stat-total" class="stat-value tabular-nums">0</p>
-          <span id="stat-classes" class="label-sm text-subtle">No classes yet</span>
+          <span id="stat-classes" class="label-sm text-subtle">ยังไม่มีข้อมูลชั้นเรียน</span>
         </article>
 
         <article class="card stat-card">
           <div class="stat-card-top">
-            <span class="label-md text-muted">Average Knowledge %</span>
+            <span class="label-md text-muted">คะแนนความรู้เฉลี่ย (%)</span>
             <span class="icon-circle icon-circle-primary" aria-hidden="true">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="23 6 13.5 15.5 8.5 10.5 1 18"></polyline>
@@ -90,7 +90,7 @@
 
         <article class="card stat-card">
           <div class="stat-card-top">
-            <span class="label-md text-muted">Cat Personality Breakdown</span>
+            <span class="label-md text-muted">สัดส่วนบุคลิกน้องแมว</span>
             <span class="icon-circle icon-circle-sm icon-circle-orange" aria-hidden="true">
               <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <line x1="6" y1="20" x2="6" y2="12"></line>
@@ -100,7 +100,7 @@
             </span>
           </div>
 
-          <div id="chart-container" class="chart-wrap" role="img" aria-label="Cat Personality Breakdown">
+          <div id="chart-container" class="chart-wrap" role="img" aria-label="กราฟสัดส่วนบุคลิกน้องแมว">
             <div class="chart-plot">
               <div class="chart-gridlines" aria-hidden="true">
                 <div class="chart-gridline"></div>
@@ -143,17 +143,17 @@
         </article>
       </section>
 
-      <section aria-label="Student results" class="table-section">
+      <section aria-label="ตารางผลลัพธ์นักเรียน" class="table-section">
         <div class="table-toolbar">
-          <h2 class="title-lg">Student Results</h2>
+          <h2 class="title-lg">ผลลัพธ์นักเรียน</h2>
 
           <label class="search-wrap">
-            <span class="sr-only">Search students by name, class, or cat personality</span>
+            <span class="sr-only">ค้นหานักเรียนจากชื่อ ชั้นเรียน หรือบุคลิกน้องแมว</span>
             <svg class="icon search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8"></circle>
               <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
             </svg>
-            <input id="student-search" type="search" placeholder="Search student, class, or cat..." class="text-input search-input">
+            <input id="student-search" type="search" placeholder="ค้นหาชื่อ ชั้นเรียน หรือน้องแมว..." class="text-input search-input">
           </label>
         </div>
 
@@ -161,18 +161,18 @@
           <table class="results-table">
             <thead>
               <tr>
-                <th scope="col">Student Name</th>
-                <th scope="col">Class</th>
-                <th scope="col">Cat Personality</th>
-                <th scope="col">Knowledge Score</th>
-                <th scope="col">Suggested Teaching Approach</th>
+                <th scope="col">ชื่อนักเรียน</th>
+                <th scope="col">ชั้นเรียน</th>
+                <th scope="col">บุคลิกน้องแมว</th>
+                <th scope="col">คะแนนความรู้</th>
+                <th scope="col">แนวทางการสอนที่แนะนำ</th>
               </tr>
             </thead>
             <tbody id="student-rows"></tbody>
           </table>
 
           <p id="empty-state" hidden class="empty-state">
-            No matching student results yet. Have a student complete the quiz or reset sample data.
+            ยังไม่มีข้อมูลนักเรียนที่ตรงกับการค้นหา ลองให้นักเรียนทำแบบทดสอบหรือกดรีเซ็ตข้อมูลตัวอย่าง
           </p>
         </div>
       </section>

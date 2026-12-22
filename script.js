@@ -1,220 +1,220 @@
 /* ==========================================================================
-   Purrsonality Quiz — Pure JavaScript Application Logic
-   Works across index.html, quiz.html, result.html, and teacher.html
+   Purrsonality Quiz — โค้ด JavaScript หลัก (เวอร์ชันภาษาไทย)
+   ใช้ร่วมกันทั้ง 4 หน้า: index.html, quiz.html, result.html และ teacher.html
    ========================================================================== */
 
 (function () {
   'use strict';
 
   /* ------------------------------------------------------------------------
-     1. Data: Cat Profiles, 15 Balanced Questions, Starter Demo Results
+     1. ข้อมูลโปรไฟล์น้องแมว คำถาม 15 ข้อ และข้อมูลตัวอย่าง
      ------------------------------------------------------------------------ */
   var CAT_PROFILES = {
     orange: {
       id: 'orange',
-      name: 'Orange Cat',
-      headline: 'You are an Orange Cat — sociable and affectionate, with a playful, mischievous side',
-      description: 'You bring warm energy to every classroom activity, love learning through hands-on games and teamwork, and spark curiosity in everyone around you.',
+      name: 'แมวส้ม',
+      headline: 'คุณคือแมวส้ม — ร่าเริง เข้ากับคนง่าย ขี้เล่น และเต็มไปด้วยพลังบวก',
+      description: 'คุณเติมบรรยากาศอบอุ่นให้ทุกกิจกรรมในห้องเรียน ชอบเรียนรู้ผ่านเกมและการทำงานเป็นทีม และมักชวนเพื่อน ๆ สนุกกับการตั้งคำถามใหม่ ๆ อยู่เสมอ',
       image: 'assets/orange-cat.png',
-      alt: 'Cheerful flat-illustrated Orange Cat mascot waving playfully',
+      alt: 'มาสคอตแมวส้มกำลังโบกมือทักทายอย่างร่าเริง',
       pillClass: 'pill-orange',
       themeClass: 'theme-orange',
-      approachTags: ['Hands-on Group Games', 'Peer Pair Discussions', 'Active Team Challenges'],
+      approachTags: ['เกมกลุ่มลงมือทำ', 'จับคู่คุยแลกเปลี่ยน', 'กิจกรรมทีมสุดท้าทาย'],
     },
     black: {
       id: 'black',
-      name: 'Black Cat',
-      headline: 'You are a Black Cat — curious and focused, with a thoughtful, detective-like mind',
-      description: 'You love noticing clues others miss, thrive when you have time to think through steps quietly, and shine when solving tricky puzzles and big questions.',
+      name: 'แมวดำ',
+      headline: 'คุณคือแมวดำ — ช่างสังเกต มีสมาธิ และคิดเป็นระบบเหมือนนักสืบตัวน้อย',
+      description: 'คุณมักมองเห็นรายละเอียดเล็ก ๆ ที่คนอื่นอาจมองข้าม เก่งเวลาได้คิดอย่างเงียบ ๆ ทีละขั้นตอน และสนุกสุด ๆ กับการไขปริศนาหรือคำถามชวนคิด',
       image: 'assets/black-cat.png',
-      alt: 'Curious flat-illustrated Black Cat mascot wearing round gold glasses',
+      alt: 'มาสคอตแมวดำใส่แว่นกลมกำลังครุ่นคิดอย่างสงสัย',
       pillClass: 'pill-black',
       themeClass: 'theme-black',
-      approachTags: ['Independent Deep-Dives', 'Step-by-Step Checklists', 'Logic Puzzle Stations'],
+      approachTags: ['ศึกษาเจาะลึกด้วยตัวเอง', 'เช็กลิสต์ทีละขั้นตอน', 'ฐานปริศนาฝึกตรรกะ'],
     },
     calico: {
       id: 'calico',
-      name: 'Calico Cat',
-      headline: 'You are a Calico Cat — imaginative and observant, with a creative, storytelling spark',
-      description: 'You see ideas in colors, patterns, and stories. Sketching diagrams, connecting themes, and making creative projects help new lessons click fast.',
+      name: 'แมวสามสี',
+      headline: 'คุณคือแมวสามสี — ช่างจินตนาการ ช่างสังเกต และเต็มไปด้วยไอเดียสร้างสรรค์',
+      description: 'คุณมองเห็นเรื่องราวผ่านสีสัน ลวดลาย และภาพจำ การวาดแผนผัง เชื่อมโยงเรื่องราว และทำชิ้นงานสร้างสรรค์ช่วยให้คุณเข้าใจบทเรียนใหม่ได้เร็วขึ้น',
       image: 'assets/calico-cat.png',
-      alt: 'Friendly flat-illustrated Calico Cat mascot holding a notebook and pencil',
+      alt: 'มาสคอตแมวสามสีถือสมุดบันทึกและดินสออย่างมีความสุข',
       pillClass: 'pill-calico',
       themeClass: 'theme-calico',
-      approachTags: ['Visual Story Mapping', 'Sketch & Doodle Notes', 'Creative Mini-Projects'],
+      approachTags: ['แผนผังเล่าเรื่องด้วยภาพ', 'จดโน้ตพร้อมวาดรูปประกอบ', 'โปรเจกต์สร้างสรรค์ขนาดเล็ก'],
     },
   };
 
-  // 8 personality questions (balanced max=8, weight=11 per cat) + 7 knowledge warmups
+  // คำถามบุคลิกภาพ 8 ข้อ (คะแนนเต็ม 8 และน้ำหนักรวม 11 เท่ากันทุกตัว) + คำถามลับสมอง 7 ข้อ
   var QUESTIONS = [
     {
       id: 'q1',
       type: 'personality',
-      text: 'When a new group project begins, which role do you jump into first?',
+      text: 'เมื่อเริ่มทำโครงงานกลุ่มใหม่ คุณมักจะรับบทบาทไหนก่อนเป็นอันดับแรก?',
       options: [
-        { label: 'Rally the team and share big ideas out loud', traits: { orange: 1 } },
-        { label: 'Read the instructions carefully and make a clear plan', traits: { black: 1 } },
-        { label: 'Design the layout, drawings, or visual storyboard', traits: { calico: 1 } },
-        { label: 'Test out a little bit of everything with the team', traits: { orange: 0.5, black: 0.5, calico: 0.5 } },
+        { label: 'ปลุกพลังทีมและแชร์ไอเดียใหญ่ ๆ ออกมาเสียงดัง', traits: { orange: 1 } },
+        { label: 'อ่านคำสั่งให้ละเอียดแล้ววางแผนเป็นขั้นตอนชัดเจน', traits: { black: 1 } },
+        { label: 'ออกแบบหน้าตา วาดภาพประกอบ หรือทำสตอรีบอร์ด', traits: { calico: 1 } },
+        { label: 'ช่วยลองทำทุกอย่างนิดละหน่อยร่วมกับเพื่อนในทีม', traits: { orange: 0.5, black: 0.5, calico: 0.5 } },
       ],
     },
     {
       id: 'q2',
       type: 'knowledge',
-      text: 'Which fraction is equal to 50%?',
+      text: 'เศษส่วนข้อใดมีค่าเท่ากับ 50%?',
       options: [{ label: '1 / 4' }, { label: '1 / 2' }, { label: '2 / 3' }, { label: '3 / 5' }],
       correctIndex: 1,
     },
     {
       id: 'q3',
       type: 'personality',
-      text: 'When a tricky science puzzle comes up in class, what helps you crack it first?',
+      text: 'เวลาเจอโจทย์วิทยาศาสตร์ที่ชวนงงในห้องเรียน อะไรช่วยให้คุณไขได้ก่อน?',
       options: [
-        { label: 'Talk it out with a partner or small group', traits: { orange: 1 } },
-        { label: 'Try a hands-on experiment right away', traits: { orange: 0.5, black: 0.5 } },
-        { label: 'Read the clues quietly and take notes', traits: { black: 1 } },
-        { label: 'Sketch a quick doodle or story map', traits: { calico: 1 } },
+        { label: 'ชวนเพื่อนหรือกลุ่มเล็ก ๆ คุยแลกเปลี่ยนกัน', traits: { orange: 1 } },
+        { label: 'ลงมือทดลองทำจริงดูเลยทันที', traits: { orange: 0.5, black: 0.5 } },
+        { label: 'อ่านคำใบ้อย่างเงียบ ๆ และจดบันทึกประเด็นสำคัญ', traits: { black: 1 } },
+        { label: 'ลองวาดรูปหรือแผนผังเชื่อมโยงความคิดคร่าว ๆ', traits: { calico: 1 } },
       ],
     },
     {
       id: 'q4',
       type: 'knowledge',
-      text: 'Which gas do plants take in from the air to make food during photosynthesis?',
-      options: [{ label: 'Oxygen' }, { label: 'Carbon dioxide' }, { label: 'Helium' }, { label: 'Nitrogen' }],
+      text: 'พืชใช้แก๊สชนิดใดจากอากาศในการสร้างอาหาร (กระบวนการสังเคราะห์ด้วยแสง)?',
+      options: [{ label: 'ออกซิเจน' }, { label: 'คาร์บอนไดออกไซด์' }, { label: 'ฮีเลียม' }, { label: 'ไนโตรเจน' }],
       correctIndex: 1,
     },
     {
       id: 'q5',
       type: 'personality',
-      text: 'If you finish a class activity early, what sounds most fun?',
+      text: 'ถ้าคุณทำกิจกรรมในห้องเรียนเสร็จก่อนเวลา อะไรฟังดูน่าสนุกที่สุด?',
       options: [
-        { label: 'Explore a quiet book in the reading corner', traits: { black: 1 } },
-        { label: 'Help a classmate with their project', traits: { orange: 1 } },
-        { label: 'Draw a comic about what we just learned', traits: { calico: 1 } },
-        { label: 'Build a clever bonus riddle for the class', traits: { black: 0.5, calico: 0.5 } },
+        { label: 'หยิบหนังสือไปอ่านเพลิน ๆ ที่มุมสงบ', traits: { black: 1 } },
+        { label: 'ไปช่วยเพื่อนที่กำลังทำงานอยู่', traits: { orange: 1 } },
+        { label: 'วาดการ์ตูนสั้น ๆ เกี่ยวกับสิ่งที่เพิ่งเรียนไป', traits: { calico: 1 } },
+        { label: 'แต่งปริศนาสนุก ๆ เพิ่มเติมให้เพื่อนในห้องทาย', traits: { black: 0.5, calico: 0.5 } },
       ],
     },
     {
       id: 'q6',
       type: 'knowledge',
-      text: 'Which planet in our solar system is known as the "Red Planet"?',
-      options: [{ label: 'Venus' }, { label: 'Jupiter' }, { label: 'Mars' }, { label: 'Saturn' }],
+      text: 'ดาวเคราะห์ดวงใดในระบบสุริยะที่ได้รับฉายาว่า "ดาวเคราะห์สีแดง"?',
+      options: [{ label: 'ดาวศุกร์' }, { label: 'ดาวพฤหัสบดี' }, { label: 'ดาวอังคาร' }, { label: 'ดาวเสาร์' }],
       correctIndex: 2,
     },
     {
       id: 'q7',
       type: 'personality',
-      text: 'How do you remember a brand-new vocabulary word best?',
+      text: 'คุณจำคำศัพท์ใหม่ ๆ ได้ดีที่สุดด้วยวิธีไหน?',
       options: [
-        { label: 'Picture it or draw a funny doodle next to it', traits: { calico: 1 } },
-        { label: 'Use it in a game or say it aloud with friends', traits: { orange: 1 } },
-        { label: 'Look up its root meaning and write an example sentence', traits: { black: 1 } },
-        { label: 'Turn it into a silly rhyme and act it out', traits: { orange: 0.5, calico: 0.5 } },
+        { label: 'นึกเป็นภาพหรือวาดการ์ตูนตลก ๆ ข้างคำศัพท์', traits: { calico: 1 } },
+        { label: 'เอาไปใช้เล่นเกมหรือพูดออกเสียงกับเพื่อน', traits: { orange: 1 } },
+        { label: 'ดูรากศัพท์ ความหมาย และลองแต่งประโยคตัวอย่าง', traits: { black: 1 } },
+        { label: 'แต่งเป็นคำคล้องจองสนุก ๆ แล้วทำท่าทางประกอบ', traits: { orange: 0.5, calico: 0.5 } },
       ],
     },
     {
       id: 'q8',
       type: 'knowledge',
-      text: 'What is 3 / 4 written as a percentage?',
+      text: '3 / 4 เขียนเป็นร้อยละ (เปอร์เซ็นต์) ได้เท่ากับข้อใด?',
       options: [{ label: '25%' }, { label: '50%' }, { label: '75%' }, { label: '80%' }],
       correctIndex: 2,
     },
     {
       id: 'q9',
       type: 'personality',
-      text: 'Your teacher says you can show what you learned any way you like. You pick:',
+      text: 'ถ้าคุณครูให้เลือกวิธีนำเสนอสิ่งที่เรียนมาได้ตามใจชอบ คุณจะเลือกแบบไหน?',
       options: [
-        { label: 'A mini skit, quiz show, or live demo', traits: { orange: 1 } },
-        { label: 'A step-by-step fact sheet or neat timeline', traits: { black: 1 } },
-        { label: 'A colorful poster, comic strip, or short story', traits: { calico: 1 } },
-        { label: 'An illustrated guide with fun trivia questions', traits: { black: 0.5, calico: 0.5 } },
+        { label: 'เล่นละครสั้น เกมโชว์ตอบคำถาม หรือสาธิตสด', traits: { orange: 1 } },
+        { label: 'ทำใบสรุปข้อมูลเป็นข้อ ๆ หรือไทม์ไลน์สุดเป๊ะ', traits: { black: 1 } },
+        { label: 'ทำโปสเตอร์สีสวย การ์ตูนช่อง หรือเรื่องสั้น', traits: { calico: 1 } },
+        { label: 'ทำคู่มือภาพประกอบพร้อมเกร็ดความรู้สนุก ๆ', traits: { black: 0.5, calico: 0.5 } },
       ],
     },
     {
       id: 'q10',
       type: 'knowledge',
-      text: 'Which of these is a complete sentence?',
+      text: 'ข้อใดเป็นประโยคที่สมบูรณ์ (มีทั้งประธานและกริยาครบถ้วน)?',
       options: [
-        { label: 'Running down the sunny hallway.' },
-        { label: 'The sleepy kitten curled up on the chair.' },
-        { label: 'Because we finished our homework early.' },
-        { label: 'Blue backpacks near the big window.' },
+        { label: 'วิ่งไปตามทางเดินที่มีแดดอุ่น' },
+        { label: 'ลูกแมวจอมขี้เซานอนขดตัวอยู่บนเก้าอี้' },
+        { label: 'เพราะว่าพวกเราทำการบ้านเสร็จเร็ว' },
+        { label: 'กระเป๋านักเรียนสีน้ำเงินข้างหน้าต่างบานใหญ่' },
       ],
       correctIndex: 1,
     },
     {
       id: 'q11',
       type: 'personality',
-      text: 'When you start a craft or maker challenge, how do you begin?',
+      text: 'เวลาเริ่มทำงานประดิษฐ์หรือชาเลนจ์สร้างของ คุณมักเริ่มต้นอย่างไร?',
       options: [
-        { label: 'Compare materials and test which fits best', traits: { black: 1 } },
-        { label: 'Pick your favorite colors and imagine a theme', traits: { calico: 1 } },
-        { label: 'Dive right in and swap ideas with neighbors', traits: { orange: 1 } },
-        { label: 'Try a bold experiment to see what happens first', traits: { orange: 0.5, black: 0.5 } },
+        { label: 'เทียบวัสดุแต่ละชิ้นก่อนว่าอันไหนเหมาะที่สุด', traits: { black: 1 } },
+        { label: 'เลือกสีที่ชอบแล้วจินตนาการธีมของชิ้นงาน', traits: { calico: 1 } },
+        { label: 'ลงมือทำทันทีและคอยแลกไอเดียกับเพื่อนข้าง ๆ', traits: { orange: 1 } },
+        { label: 'ลองทดลองทำแบบแปลกใหม่ดูว่าผลจะเป็นอย่างไร', traits: { orange: 0.5, black: 0.5 } },
       ],
     },
     {
       id: 'q12',
       type: 'knowledge',
-      text: 'How many degrees are in a right angle?',
+      text: 'มุมฉากมีขนาดกี่องศา?',
       options: [{ label: '45°' }, { label: '60°' }, { label: '90°' }, { label: '180°' }],
       correctIndex: 2,
     },
     {
       id: 'q13',
       type: 'personality',
-      text: 'If a classmate looks stuck on a problem, what do you usually do?',
+      text: 'ถ้าเห็นเพื่อนร่วมห้องกำลังติดปัญหา คุณมักจะทำอย่างไร?',
       options: [
-        { label: 'Draw a quick picture to show the idea visually', traits: { calico: 1 } },
-        { label: 'Cheer them on and talk through it together', traits: { orange: 1 } },
-        { label: 'Walk through the clues one neat step at a time', traits: { black: 1 } },
-        { label: 'Sketch a hands-on example you can try side by side', traits: { orange: 0.5, calico: 0.5 } },
+        { label: 'วาดรูปง่าย ๆ เพื่อช่วยอธิบายให้เห็นภาพชัดขึ้น', traits: { calico: 1 } },
+        { label: 'ให้กำลังใจและชวนช่วยกันคิดไปพร้อม ๆ กัน', traits: { orange: 1 } },
+        { label: 'ค่อย ๆ ไล่คำใบ้ทีละขั้นอย่างเป็นระเบียบ', traits: { black: 1 } },
+        { label: 'ร่างตัวอย่างลงมือทำง่าย ๆ เพื่อลองทำไปด้วยกัน', traits: { orange: 0.5, calico: 0.5 } },
       ],
     },
     {
       id: 'q14',
       type: 'knowledge',
-      text: 'What causes day and night on Earth?',
+      text: 'อะไรเป็นสาเหตุที่ทำให้เกิดกลางวันและกลางคืนบนโลก?',
       options: [
-        { label: 'The Moon moving in front of the Sun' },
-        { label: 'Earth spinning on its axis' },
-        { label: 'Clouds blocking the sunlight' },
-        { label: 'Earth orbiting the Moon' },
+        { label: 'ดวงจันทร์เคลื่อนที่มาบังดวงอาทิตย์' },
+        { label: 'โลกหมุนรอบตัวเอง' },
+        { label: 'ก้อนเมฆลอยมาบังแสงอาทิตย์' },
+        { label: 'โลกโคจรรอบดวงจันทร์' },
       ],
       correctIndex: 1,
     },
     {
       id: 'q15',
       type: 'personality',
-      text: 'Pick your dream Friday classroom bonus activity!',
+      text: 'เลือกกิจกรรมพิเศษวันศุกร์ในฝันของคุณ!',
       options: [
-        { label: 'Mystery escape-box challenge with clever clues', traits: { black: 1 } },
-        { label: 'Team trivia tournament with goofy sound effects', traits: { orange: 1 } },
-        { label: 'Create-your-own-mascot art and story jam', traits: { calico: 1 } },
-        { label: 'A surprise mix of games, clues, and doodles!', traits: { orange: 0.5, black: 0.5, calico: 0.5 } },
+        { label: 'ภารกิจกล่องปริศนาลับที่ต้องไขรหัสสุดท้าทาย', traits: { black: 1 } },
+        { label: 'แข่งตอบคำถามเป็นทีมพร้อมเสียงเอฟเฟกต์สุดฮา', traits: { orange: 1 } },
+        { label: 'กิจกรรมวาดมาสคอตประจำตัวและแต่งเรื่องสนุก ๆ', traits: { calico: 1 } },
+        { label: 'รวมมิตรสุดเซอร์ไพรส์ทั้งเกม ปริศนา และวาดรูป!', traits: { orange: 0.5, black: 0.5, calico: 0.5 } },
       ],
     },
   ];
 
   var SEED_RESULTS = [
-    { id: 'seed-1', name: 'Maya Lin', className: 'Grade 5A', catId: 'orange', scorePercent: 57, correctCount: 4, totalKnowledge: 7, approach: 'Hands-on Group Games', completedAt: '2026-12-18T09:15:00Z' },
-    { id: 'seed-2', name: 'Liam Patel', className: 'Grade 5A', catId: 'black', scorePercent: 86, correctCount: 6, totalKnowledge: 7, approach: 'Independent Deep-Dives', completedAt: '2026-12-18T09:22:00Z' },
-    { id: 'seed-3', name: 'Sofia Alvarez', className: 'Grade 5B', catId: 'calico', scorePercent: 71, correctCount: 5, totalKnowledge: 7, approach: 'Visual Story Mapping', completedAt: '2026-12-18T10:05:00Z' },
-    { id: 'seed-4', name: 'Noah Kim', className: 'Grade 5B', catId: 'orange', scorePercent: 71, correctCount: 5, totalKnowledge: 7, approach: 'Peer Pair Discussions', completedAt: '2026-12-18T10:12:00Z' },
-    { id: 'seed-5', name: 'Chloe Brooks', className: 'Grade 5A', catId: 'black', scorePercent: 100, correctCount: 7, totalKnowledge: 7, approach: 'Step-by-Step Checklists', completedAt: '2026-12-18T10:30:00Z' },
-    { id: 'seed-6', name: 'Ethan Nguyen', className: 'Grade 5B', catId: 'orange', scorePercent: 57, correctCount: 4, totalKnowledge: 7, approach: 'Active Team Challenges', completedAt: '2026-12-18T11:02:00Z' },
-    { id: 'seed-7', name: 'Hannah Okafor', className: 'Grade 5A', catId: 'calico', scorePercent: 86, correctCount: 6, totalKnowledge: 7, approach: 'Sketch & Doodle Notes', completedAt: '2026-12-18T11:18:00Z' },
+    { id: 'seed-1', name: 'มายด์ ปริญญา', className: 'ป.5/1', catId: 'orange', scorePercent: 57, correctCount: 4, totalKnowledge: 7, approach: 'เกมกลุ่มลงมือทำ', completedAt: '2026-12-18T09:15:00Z' },
+    { id: 'seed-2', name: 'ภีม ภัทรพล', className: 'ป.5/1', catId: 'black', scorePercent: 86, correctCount: 6, totalKnowledge: 7, approach: 'ศึกษาเจาะลึกด้วยตัวเอง', completedAt: '2026-12-18T09:22:00Z' },
+    { id: 'seed-3', name: 'ฟ้าใส ณัฐชา', className: 'ป.5/2', catId: 'calico', scorePercent: 71, correctCount: 5, totalKnowledge: 7, approach: 'แผนผังเล่าเรื่องด้วยภาพ', completedAt: '2026-12-18T10:05:00Z' },
+    { id: 'seed-4', name: 'นนท์ กิตติพงศ์', className: 'ป.5/2', catId: 'orange', scorePercent: 71, correctCount: 5, totalKnowledge: 7, approach: 'จับคู่คุยแลกเปลี่ยน', completedAt: '2026-12-18T10:12:00Z' },
+    { id: 'seed-5', name: 'น้ำหวาน ชนิกานต์', className: 'ป.5/1', catId: 'black', scorePercent: 100, correctCount: 7, totalKnowledge: 7, approach: 'เช็กลิสต์ทีละขั้นตอน', completedAt: '2026-12-18T10:30:00Z' },
+    { id: 'seed-6', name: 'เต้ ธนดล', className: 'ป.5/2', catId: 'orange', scorePercent: 57, correctCount: 4, totalKnowledge: 7, approach: 'กิจกรรมทีมสุดท้าทาย', completedAt: '2026-12-18T11:02:00Z' },
+    { id: 'seed-7', name: 'แพรวา สุพิชญา', className: 'ป.5/1', catId: 'calico', scorePercent: 86, correctCount: 6, totalKnowledge: 7, approach: 'จดโน้ตพร้อมวาดรูปประกอบ', completedAt: '2026-12-18T11:18:00Z' },
   ];
 
   /* ------------------------------------------------------------------------
-     2. Storage & Scoring Helpers
+     2. การจัดการข้อมูลในเบราว์เซอร์และการคำนวณผลลัพธ์
      ------------------------------------------------------------------------ */
   var KEYS = {
     STUDENT_NAME: 'purr_student_name',
     STUDENT_CLASS: 'purr_student_class',
     ANSWERS: 'purr_quiz_answers',
-    LATEST_RESULT: 'purr_latest_result',
-    ALL_RESULTS: 'purr_all_results_v1',
+    LATEST_RESULT: 'purr_latest_result_th_v1',
+    ALL_RESULTS: 'purr_all_results_th_v1',
   };
 
   function safeGet(storage, key) {
@@ -232,19 +232,19 @@
   function getKnowledgeTier(percent) {
     if (percent >= 80) {
       return {
-        label: 'Curious Mastermind',
-        tip: 'Encouraging tip: You already have a super strong foundation! Try tackling open-ended mini-challenges or helping teammates talk through tricky steps.',
+        label: 'นักคิดจอมสงสัย',
+        tip: 'คำแนะนำให้กำลังใจ: พื้นฐานของคุณแน่นสุด ๆ เลย! ลองท้าทายตัวเองด้วยโจทย์ปลายเปิด หรือช่วยชวนเพื่อน ๆ คุยแลกเปลี่ยนวิธีคิดดูนะ',
       };
     }
     if (percent >= 50) {
       return {
-        label: 'Growing Explorer',
-        tip: 'Encouraging tip: You already have a solid starting base! Pairing quick visual examples with interactive group practice will help new concepts stick right away.',
+        label: 'นักสำรวจกำลังเติบโต',
+        tip: 'คำแนะนำให้กำลังใจ: คุณมีพื้นฐานที่ดีมากแล้ว! ลองจับคู่ตัวอย่างภาพจำกับกิจกรรมกลุ่มสนุก ๆ จะช่วยให้จำบทเรียนใหม่ได้แม่นยิ่งขึ้น',
       };
     }
     return {
-      label: 'Bright Beginner',
-      tip: 'Encouraging tip: Every great explorer starts right here! Short hands-on warmups and colorful step-by-step clues will help you build confidence fast.',
+      label: 'มือใหม่ไฟแรง',
+      tip: 'คำแนะนำให้กำลังใจ: นักสำรวจคนเก่งทุกคนเริ่มต้นจากตรงนี้! ลองใช้กิจกรรมลงมือทำสั้น ๆ และคำใบ้สีสันสดใสทีละขั้น จะช่วยให้มั่นใจขึ้นไวมากเลย',
     };
   }
 
@@ -309,8 +309,8 @@
 
     return {
       id: 'res-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
-      name: (safeGet(sessionStorage, KEYS.STUDENT_NAME) || '').trim() || 'Guest Student',
-      className: (safeGet(sessionStorage, KEYS.STUDENT_CLASS) || '').trim() || 'Unassigned',
+      name: (safeGet(sessionStorage, KEYS.STUDENT_NAME) || '').trim() || 'นักเรียนไม่ระบุชื่อ',
+      className: (safeGet(sessionStorage, KEYS.STUDENT_CLASS) || '').trim() || 'ไม่ระบุชั้นเรียน',
       catId: winningCat,
       scorePercent: scorePercent,
       correctCount: correctCount,
@@ -323,7 +323,7 @@
   }
 
   function resultsToCsv(results) {
-    var header = ['Student Name', 'Class', 'Cat Personality', 'Knowledge Score (%)', 'Correct / Total', 'Suggested Teaching Approach', 'Completed At'];
+    var header = ['ชื่อนักเรียน', 'ชั้นเรียน', 'บุคลิกน้องแมว', 'คะแนนความรู้ (%)', 'ตอบถูก / ทั้งหมด', 'แนวทางการสอนที่แนะนำ', 'เวลาที่ทำเสร็จ'];
     function esc(v) {
       return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"';
     }
@@ -339,11 +339,11 @@
         esc(r.completedAt),
       ].join(',');
     });
-    return [header.map(esc).join(',')].concat(lines).join('\n');
+    return '\uFEFF' + [header.map(esc).join(',')].concat(lines).join('\n');
   }
 
   /* ------------------------------------------------------------------------
-     3. Page Initializers
+     3. ฟังก์ชันเริ่มต้นของแต่ละหน้า
      ------------------------------------------------------------------------ */
   function initWelcomePage() {
     var form = document.getElementById('start-quiz-form');
@@ -374,7 +374,7 @@
     var nextLabel = document.getElementById('next-label');
 
     var TOTAL = QUESTIONS.length;
-    var LETTERS = ['A', 'B', 'C', 'D'];
+    var LETTERS = ['ก', 'ข', 'ค', 'ง'];
     var currentIdx = 0;
 
     var saved = [];
@@ -413,16 +413,16 @@
       var num = currentIdx + 1;
       var pct = ((num / TOTAL) * 100).toFixed(2) + '%';
 
-      counterEl.textContent = 'Question ' + num + ' / ' + TOTAL;
+      counterEl.textContent = 'ข้อที่ ' + num + ' / ' + TOTAL;
       progressBar.setAttribute('aria-valuenow', String(num));
       progressBar.setAttribute('aria-valuemax', String(TOTAL));
       progressFill.style.width = pct;
 
       if (q.type === 'knowledge') {
-        typeBadge.textContent = 'Quick Brain Warmup';
+        typeBadge.textContent = 'คำถามลับสมอง';
         typeBadge.className = 'pill pill-primary';
       } else {
-        typeBadge.textContent = 'Personality Clue';
+        typeBadge.textContent = 'คำใบ้บุคลิกภาพ';
         typeBadge.className = 'pill pill-orange';
       }
 
@@ -467,7 +467,7 @@
 
       updateOptionStates(answers[currentIdx]);
       prevBtn.disabled = currentIdx === 0;
-      nextLabel.textContent = currentIdx === TOTAL - 1 ? 'See My Cat Result' : 'Next';
+      nextLabel.textContent = currentIdx === TOTAL - 1 ? 'ดูผลลัพธ์น้องแมวของฉัน' : 'ถัดไป';
 
       cardEl.classList.remove('animate-enter');
       void cardEl.offsetWidth;
@@ -528,7 +528,9 @@
 
     var meta = [];
     if (result.name) meta.push(result.name);
-    if (result.className && result.className !== 'Unassigned') meta.push(result.className);
+    if (result.className && result.className !== 'ไม่ระบุชั้นเรียน' && result.className !== 'Unassigned') {
+      meta.push(result.className);
+    }
     document.getElementById('student-meta').textContent = meta.join(' · ');
 
     document.getElementById('result-headline').textContent = profile.headline;
@@ -538,14 +540,14 @@
 
     var bar = document.getElementById('score-bar');
     bar.setAttribute('aria-valuenow', String(result.scorePercent));
-    bar.setAttribute('aria-label', 'Basic Knowledge Level ' + result.scorePercent + ' percent');
+    bar.setAttribute('aria-label', 'ระดับความรู้พื้นฐาน ' + result.scorePercent + ' เปอร์เซ็นต์');
     requestAnimationFrame(function () {
       document.getElementById('score-fill').style.width = result.scorePercent + '%';
     });
 
     if (typeof result.correctCount === 'number' && typeof result.totalKnowledge === 'number') {
       document.getElementById('score-detail').textContent =
-        result.correctCount + ' out of ' + result.totalKnowledge + ' warmup questions answered accurately';
+        'ตอบคำถามลับสมองถูกต้อง ' + result.correctCount + ' จาก ' + result.totalKnowledge + ' ข้อ';
     }
     document.getElementById('score-tip').textContent = tier.tip;
     document.getElementById('approach-tag').textContent = result.approach || profile.approachTags[0];
@@ -553,30 +555,30 @@
     var shareBtn = document.getElementById('share-btn');
     var shareLabel = document.getElementById('share-label');
     var shareText =
-      (result.name || 'I') + ' got ' + profile.name +
-      ' on Purrsonality with a ' + result.scorePercent + '% Basic Knowledge Level (' +
-      tier.label + ')! Suggested learning style: ' + (result.approach || profile.approachTags[0]) + '.';
+      (result.name || 'ฉัน') + ' ได้บุคลิก "' + profile.name +
+      '" จากแบบทดสอบ Purrsonality ด้วยระดับความรู้พื้นฐาน ' + result.scorePercent + '% (' +
+      tier.label + ')! แนวทางการเรียนที่แนะนำ: ' + (result.approach || profile.approachTags[0]);
 
     function flashLabel(msg) {
       shareLabel.textContent = msg;
       setTimeout(function () {
-        shareLabel.textContent = 'Copy / Share Result';
+        shareLabel.textContent = 'คัดลอก / แชร์ผลลัพธ์';
       }, 2200);
     }
 
     shareBtn.addEventListener('click', function () {
       if (navigator.share) {
-        navigator.share({ title: 'My Purrsonality Cat Result', text: shareText })
-          .then(function () { flashLabel('Shared!'); })
+        navigator.share({ title: 'ผลลัพธ์น้องแมว Purrsonality ของฉัน', text: shareText })
+          .then(function () { flashLabel('แชร์สำเร็จ!'); })
           .catch(function () {});
         return;
       }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(shareText)
-          .then(function () { flashLabel('Copied to Clipboard!'); })
-          .catch(function () { flashLabel('Saved in Dashboard!'); });
+          .then(function () { flashLabel('คัดลอกแล้ว!'); })
+          .catch(function () { flashLabel('บันทึกในแดชบอร์ดแล้ว!'); });
       } else {
-        flashLabel('Saved in Dashboard!');
+        flashLabel('บันทึกในแดชบอร์ดแล้ว!');
       }
     });
 
@@ -600,13 +602,16 @@
       var counts = { orange: 0, black: 0, calico: 0 };
 
       results.forEach(function (r) {
-        if (r.className && r.className !== 'Unassigned') classes[r.className] = true;
+        if (r.className && r.className !== 'ไม่ระบุชั้นเรียน' && r.className !== 'Unassigned') {
+          classes[r.className] = true;
+        }
         scoreSum += Number(r.scorePercent) || 0;
         if (Object.prototype.hasOwnProperty.call(counts, r.catId)) counts[r.catId] += 1;
       });
 
       var classList = Object.keys(classes).sort();
-      document.getElementById('stat-classes').textContent = classList.length > 0 ? classList.join(' · ') : 'No classes yet';
+      document.getElementById('stat-classes').textContent =
+        classList.length > 0 ? classList.join(' · ') : 'ยังไม่มีข้อมูลชั้นเรียน';
 
       var avg = total > 0 ? Math.round(scoreSum / total) : 0;
       document.getElementById('stat-avg').textContent = avg + '%';
@@ -619,11 +624,11 @@
         var barHeight = count > 0 ? Math.max(Math.round(pct * 0.68), 6) : 0;
         document.getElementById('bar-' + catId).style.height = barHeight + '%';
         document.getElementById('pct-' + catId).textContent = pct + '%';
-        var label = CAT_PROFILES[catId].name + ': ' + count + ' student' + (count === 1 ? '' : 's') + ' (' + pct + '%)';
+        var label = CAT_PROFILES[catId].name + ': ' + count + ' คน (' + pct + '%)';
         document.getElementById('bar-wrap-' + catId).setAttribute('title', label);
         ariaParts.push(label);
       });
-      document.getElementById('chart-container').setAttribute('aria-label', 'Cat Personality Breakdown: ' + ariaParts.join(', '));
+      document.getElementById('chart-container').setAttribute('aria-label', 'สัดส่วนบุคลิกน้องแมว: ' + ariaParts.join(', '));
     }
 
     function renderTable(results) {
@@ -643,11 +648,11 @@
         var tr = document.createElement('tr');
 
         var tdName = document.createElement('td');
-        tdName.textContent = r.name || 'Guest Student';
+        tdName.textContent = r.name || 'นักเรียนไม่ระบุชื่อ';
 
         var tdClass = document.createElement('td');
         tdClass.className = 'text-muted';
-        tdClass.textContent = r.className || 'Unassigned';
+        tdClass.textContent = r.className || 'ไม่ระบุชั้นเรียน';
 
         var tdCat = document.createElement('td');
         var catPill = document.createElement('span');
@@ -710,7 +715,7 @@
     });
 
     document.getElementById('clear-data-btn').addEventListener('click', function () {
-      if (window.confirm('Clear all saved student quiz results from this browser?')) {
+      if (window.confirm('ต้องการล้างข้อมูลผลการทำแบบทดสอบทั้งหมดที่บันทึกไว้ในเบราว์เซอร์นี้หรือไม่?')) {
         allResults = [];
         safeSet(localStorage, KEYS.ALL_RESULTS, JSON.stringify([]));
         safeRemove(sessionStorage, KEYS.LATEST_RESULT);
@@ -722,7 +727,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     4. Auto-boot based on <body data-page="...">
+     4. เริ่มทำงานอัตโนมัติตามค่า <body data-page="...">
      ------------------------------------------------------------------------ */
   document.addEventListener('DOMContentLoaded', function () {
     var page = document.body.getAttribute('data-page');
@@ -732,7 +737,6 @@
     else if (page === 'teacher') initTeacherPage();
   });
 
-  // Expose core helpers for automated checks / reuse
   window.PURR_APP = {
     CAT_PROFILES: CAT_PROFILES,
     QUESTIONS: QUESTIONS,
